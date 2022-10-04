@@ -23,6 +23,45 @@
 ### Stack
 - Classic Stack             
 ![image](https://user-images.githubusercontent.com/12092096/193758253-98307da0-c896-4500-9a47-452ceed8ad32.png) 
+
+※ Bluetooth Stack 은 특별하게 OSI 7 Layer를 모두 정의                
+
+    - Baseband
+        - 물리적 링크 담당
+        - 블루투스 장치 간의 전송 주파수와 클럭을 동기화하기 위한 검색 및 페이징 기능 제공
+        - Audio 는 L2CAP 와 같이 다른 레이어를 통하지 않고 직접 전송
+
+    - Link Manager
+        - Bluetooth 기기 간의 링크 설정 및 연결을 위한 인증, 암오화, 패킷, 크기 제어와 블루투스 모드와 연결 상태 제어를 담당
+        - 데이터 링크 계층의 작업을 담당
+
+    - HCI (Host Contrller Interface)
+        - Bluetooth 모듈을 이해할 수 있는 표준 포맷으로 
+          데이터를 만들어 보내주면 표준 패킷으로 만들어 전송하도록 도와주는 계층
+        - 데이터 계층에서 하드웨어와 소프트웨어의 모듈을 분리하는 기준을 제시
+        - 데이터 링크 계층에서 다른 회사의 하드웨어 모듈을 사용하더라도 표준적으로 통신이 가능
+
+    - L2CAP(Logicl Link Control Adaptation Protocol)
+        - 전송 계층에서 TCP 와 비슷한 역할
+        - 데이터 송/수신을 담당
+        - 최대 64K 바이트 패킷 전송
+        - HCI 에 큰 데이터를 작은 조각으로 잘라 전달하는 역할 
+        - 연결 확정 시 Qos 정보를 블루투스 기기 사이에 전달하는 역할 담당
+
+    - SDP(Service Discovery Protocol)
+        - Bluetooth 의 서비스 기능을 담당, master/slave 의 기능을 모두 가짐
+        - Bluetooth 기기가 가지고 있는 서비스(블루투스 기기)에 관한 테이블 정보를 가짐
+        - 클라이언트 요청시 필요한 답변을 제공
+        - 요청과 응답구조로 이루어짐
+        - 세션 계층을 의미
+        - Hand Shaking 이 가능한지를 판단
+
+    - RFCOMM
+        - GSM 단말기의 멀티플렉서를 위해 만들어진 RS-232 의 시리얼 포트를 에뮬레이션하는 역할
+        - 동시에 60개의 포트를 열 수 있는 다중 에뮬레이션을 지원
+        - 다중 시리얼 포트 사용 가능
+        - UUID : 고유 통신 종류의 ID,
+
 - BLE Stack           
 ![image](https://user-images.githubusercontent.com/12092096/193758173-f3222b4e-d291-4c43-b5e7-46c15e97e863.png)
 
