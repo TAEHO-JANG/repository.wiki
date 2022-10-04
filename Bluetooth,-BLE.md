@@ -1,10 +1,40 @@
-- https://docs.silabs.com/bluetooth/3.2/general/connections/central-and-peripheral-roles
-- https://docs.silabs.com/bluetooth/3.2/general/gatt-protocol/gatt-server-and-client-roles#:~:text=%ED%95%B4%EB%8B%B9%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%95%88%EB%82%B4%EC%84%9C%20%EC%97%90%20%EC%A0%95%EC%9D%98%EB%90%9C%20%EC%A4%91%EC%95%99/%EC%A3%BC%EB%B3%80%20%EA%B5%AC%EB%B6%84%EA%B3%BC%20%EB%8B%AC%EB%A6%AC%20%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9D%B4%20%EC%97%B0%EA%B2%B0%EC%9D%98%20%EA%B0%81%20%EC%B8%A1%EB%A9%B4%EC%97%90%20%EB%8C%80%ED%95%9C%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EA%B5%AC%EC%A1%B0%EC%99%80%20%ED%9D%90%EB%A6%84%EC%9D%84%20%EC%A0%95%EC%9D%98%ED%95%98%EB%8A%94%20%EB%B0%A9%EB%B2%95%EC%97%90%20%EB%94%B0%EB%9D%BC%20%ED%95%98%EB%82%98%EC%9D%98%20%EC%9E%A5%EC%B9%98%EA%B0%80%20%EB%8F%99%EC%8B%9C%EC%97%90%20%EB%91%98%20%EB%8B%A4%EC%9D%BC%20%EC%88%98%20%EC%9E%88%EC%9D%8C%EC%9D%84%20%EC%89%BD%EA%B2%8C%20%EC%95%8C%20%EC%88%98%20%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%EC%A3%BC%EB%B3%80%20%EC%9E%A5%EC%B9%98%EA%B0%80%20GATT%20%EC%84%9C%EB%B2%84%EA%B0%80%20%EB%90%98%EA%B3%A0%20%EC%A4%91%EC%95%99%20%EC%9E%A5%EC%B9%98%EA%B0%80%20GATT%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8%EA%B0%80%20%EB%90%98%EB%8A%94%20%EA%B2%83%EC%9D%B4%20%EA%B0%80%EC%9E%A5%20%EC%9D%BC%EB%B0%98%EC%A0%81%EC%9D%B4%EC%A7%80%EB%A7%8C%20%ED%95%84%EC%88%98%EB%8A%94%20%EC%95%84%EB%8B%99%EB%8B%88%EB%8B%A4.%20%EC%9E%A5%EC%B9%98%EC%9D%98%20GATT%20%EA%B8%B0%EB%8A%A5%EC%9D%80%20%EB%85%BC%EB%A6%AC%EC%A0%81%EC%9C%BC%EB%A1%9C%20%EC%A4%91%EC%95%99/%EC%A3%BC%EB%B3%80%20%EC%97%AD%ED%95%A0%EA%B3%BC%20%EB%B6%84%EB%A6%AC%EB%90%A9%EB%8B%88%EB%8B%A4%20.%20%EC%A4%91%EC%95%99/%EC%A3%BC%EB%B3%80%20%EC%97%AD%ED%95%A0%EC%9D%80%20BLE%20%EB%AC%B4%EC%84%A0%20%EC%97%B0%EA%B2%B0%EC%9D%B4%20%EA%B4%80%EB%A6%AC%EB%90%98%EB%8A%94%20%EB%B0%A9%EC%8B%9D%EC%9D%84%20%EC%A0%9C%EC%96%B4%ED%95%98%EB%8A%94%20%E2%80%8B%E2%80%8B%EB%B0%98%EB%A9%B4%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8/%EC%84%9C%EB%B2%84%20%EC%97%AD%ED%95%A0%EC%9D%80%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%9D%98%20%EC%A0%80%EC%9E%A5%20%EB%B0%8F%20%ED%9D%90%EB%A6%84%EC%97%90%20%EC%9D%98%ED%95%B4%20%EA%B2%B0%EC%A0%95%EB%90%A9%EB%8B%88%EB%8B%A4.
+## 용어
+- Master/slave
+    - bluetooth 4.0 이전부터 사용하던 용어 (bluetooth classic 에서 사용 됨)
+    - classic은 방식은 Master가 주변 Slave에게 요청을 날리고 슬레이브가 그에 응답한 뒤 페어링을 시도
+    - 아래 그림은 classic 버전, pairing 과
+![image](https://user-images.githubusercontent.com/12092096/193742186-d943c72f-f3da-4070-8f0f-bef22a1e38d5.png)
 
-GATT 클라이언트 - 읽기, 쓰기, 알림 또는 표시 작업을 통해 원격 GATT 서버의 데이터에 액세스하는 장치
-GATT 서버 - 데이터를 로컬에 저장하고 원격 GATT 클라이언트에 데이터 액세스 방법을 제공하는 장치
+- Central/Peripheral
+    - Central : 다른 디바이스의 Advertise 신호를 주기적으로 스캔하다가, 연결을 요청 (smartphone/tablet/PC)
+    - Peripheral : 연결하기 위한 Advertise 신호를 주기적으로 보내다가, Central 디바이스가 연결 요청을 보내면, 이를 수락해 연결 (BGMxxx module or EFR32 device)
+    - [Selicon labs 설명자료](https://docs.silabs.com/bluetooth/3.2/general/connections/central-and-peripheral-roles)
 
-Central - 광고 주변 장치로 나가는 연결 요청을 시작하는 BLE 장치 
-Peripheral - 광고 후 들어오는 연결 요청을 수락하는 BLE 장치
-Central - the BLE device which initiates an outgoing connection request to an advertising peripheral device
-Peripheral - the BLE device which accepts an incoming connection request after advertising
+- GATT Server/Client
+    - GATT 서버 - 데이터를 로컬에 저장하고 원격 GATT 클라이언트에 데이터 액세스 방법을 제공하는 장치
+    - GATT 클라이언트 - 읽기, 쓰기, 알림 또는 표시 작업을 통해 원격 GATT 서버의 데이터에 액세스하는 장치
+
+- 요약
+    - Device : Slave = Peripheral ≒ (GATT)Server
+    - smart-phone : Master = Central ≒ (GATT)Client
+    - [Selicon labs 자료](https://community.silabs.com/s/article/ble-master-slave-gatt-client-server-and-data-rx-tx-basics?language=en_US)
+
+
+### Stack
+- Classic Stack             
+![image](https://user-images.githubusercontent.com/12092096/193758253-98307da0-c896-4500-9a47-452ceed8ad32.png) 
+- BLE Stack           
+![image](https://user-images.githubusercontent.com/12092096/193758173-f3222b4e-d291-4c43-b5e7-46c15e97e863.png)
+
+
+- GATT 란?
+    - data의 format 및 전당에 대해 정의 (data layer)
+    - GAP (Generic Access Profile)
+        - 최상위 Control Layer
+        - 서로 다른 제조사가 만든 BLE 디바이스들끼리 서로 호환되어 통신할 수 있도록 프레임워크를 제공               
+          Advertising/Scanning 단계부터 Connection 이 완료되어             
+          데이터 통신을 위한 준비가 끝날 때까지 BLE 장치가 취해야 할 Action 과 State 들을 정의          
+          GAP 에서는 BLE 장치가 서로 연동할 때 다음과 같은 5가지 관점으로 접근하여 각 관점에서 어떤 일을 해야 하는지 정의              
+          (Role, Mode, Procedure, Security, Additional GAP Data Formats)
+
+
